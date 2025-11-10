@@ -32,22 +32,7 @@ export default function CheckoutForm() {
     }
   }
 
-  const handlePayment = async event => {
-    event.preventDefault()
-    try {
-      let response = await fetch("./api/create", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cart, ...state }),
-      })
-      let { redirect } = await response.json()
-      if (redirect) {
-        window.location.assign(redirect)
-      }
-    } catch (error) {
-      console.error(error)
-    }
-  }
+  
 
   return (
     <Box
@@ -65,7 +50,7 @@ export default function CheckoutForm() {
       <Input type="text" name="address" id="address" required />
       <Label htmlFor="email">Correo electrónico</Label>
       <Input type="email" name="email" id="email" required />
-      <Button onSubmit={handlePayment}>Proceder con el pago</Button>
+      <Button>Proceder con el pago</Button>
     </Box>
   )
 }
