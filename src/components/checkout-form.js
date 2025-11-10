@@ -23,13 +23,16 @@ export default function CheckoutForm() {
 async function handleSubmit(e) {
   e.preventDefault()
   try {
-    console.log("posting to ./api/create", { cart, state })
-    const res = await fetch("./api/create", {
+    console.log("Hello from handleSubmit")
+    console.log (`posting to /api/create: ${ cart, state }`)
+    /*
+    const res = await fetch("/api/create", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ cart, ...state }),
-    })
-
+    }
+    )
+   
     // if server returned non-JSON body, parse text for diagnostics
     const text = await res.text()
     let body
@@ -50,7 +53,7 @@ async function handleSubmit(e) {
   } catch (err) {
     console.error("checkout submit error:", err)
     alert("Payment error: " + (err.message || err))
-  }
+  } */
 }
     /*
     try {
