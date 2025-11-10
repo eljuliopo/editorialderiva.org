@@ -19,6 +19,39 @@ export default function CheckoutForm() {
 
   const handleSubmit = async event => {
     event.preventDefault()
+    // place in your checkout-form handleSubmit
+async function handleSubmit(e) {
+  e.preventDefault()
+  try {
+    const res = await fetch("/api/create", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cart, ...state }),
+    })
+
+    // if server returned non-JSON body, parse text for diagnostics
+    const text = await res.text()
+    let body
+    try { body = JSON.parse(text) } catch (_) { body = { raw: text } }
+
+    console.log("create response status:", res.status, body)
+    if (!res.ok) {
+      // show message to user and stop
+      throw new Error(body.error || body.raw || `Status ${res.status}`)
+    }
+
+    // success — redirect client if API returned redirect url
+    if (body.redirect) {
+      window.location.href = body.redirect
+      return
+    }
+    // otherwise handle success as needed
+  } catch (err) {
+    console.error("checkout submit error:", err)
+    alert("Payment error: " + (err.message || err))
+  }
+}
+    /*
     try {
       let response = await fetch("./api/create", {
         method: "POST",
@@ -33,7 +66,7 @@ export default function CheckoutForm() {
     } catch (error) {
       console.error(error)
     }
-      
+    */
   }
 
   
