@@ -20,22 +20,9 @@ export default function CheckoutForm() {
   const handleSubmit = async event => {
     event.preventDefault()
     try {
-      const cart = await validateCart([cart, ...state])
-      console.log(cart)
-      const amount = sumTotal(cart)
-    
-      const { redirect } = await response.json()
-      if (redirect) {
-        window.location.assign(redirect)
-      }
-    } catch (error) {
-      console.error(error)
-    }
-    /*
-    try {
       let response = await fetch("./api/create", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },,
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ cart, ...state }),
       })
       console.log(response)
@@ -46,7 +33,7 @@ export default function CheckoutForm() {
     } catch (error) {
       console.error(error)
     }
-      */
+      
   }
 
   

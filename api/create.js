@@ -8,7 +8,7 @@ if (process.env.WPP_CC && process.env.WPP_KEY) {
   WebpayPlus.configureForTesting()
 }
 
-export default async function validateCart(cart) {
+ async function validateCart(cart) {
   const contentfulClient = contentful.createClient({
     space: process.env.CONTENTFUL_SPACE_ID,
     accessToken: process.env.CONTENTFUL_ACCESS_TOKEN,
@@ -26,7 +26,7 @@ export default async function validateCart(cart) {
   return validated
 }
 
-export default function sumTotal(cart) {
+ function sumTotal(cart) {
   return cart.reduce((acc, { quantity, price }) => acc + quantity * price, 0)
 }
 
