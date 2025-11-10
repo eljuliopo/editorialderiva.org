@@ -2,6 +2,8 @@
 import { jsx, Box, Label, Input, Button } from "theme-ui"
 import { useState } from "react"
 import { useCart } from "../store"
+import {validateCart} from '../api/create'
+import {sumTotal} from '../api/create'
 
 export default function CheckoutForm() {
   const { cart } = useCart()
@@ -18,10 +20,22 @@ export default function CheckoutForm() {
   const handleSubmit = async event => {
     event.preventDefault()
     try {
+      const cart = await validateCart([cart, ...state])
+      const amount = sumTotal(cart)
+    
+      const { redirect } = await response.json()
+      if (redirect) {
+        window.location.assign(redirect)
+      }
+    } catch (error) {
+      console.error(error)
+    }
+    /*
+    try {
       let response = await fetch("./api/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },,
-        body: JSON.stringify({ cart }),
+        body: JSON.stringify({ cart, ...state }),
       })
       console.log(response)
       let { redirect } = await response.json()
@@ -31,6 +45,7 @@ export default function CheckoutForm() {
     } catch (error) {
       console.error(error)
     }
+      */
   }
 
   
