@@ -50,7 +50,7 @@ export default function CheckoutForm() {
       <Input type="text" name="address" id="address" required />
       <Label htmlFor="email">Correo electrónico</Label>
       <Input type="email" name="email" id="email" required />
-      <Button>Proceder con el pago</Button>
+      <Button onClick={handleSubmit}>Proceder con el pago</Button>
     </Box>
   )
 }
