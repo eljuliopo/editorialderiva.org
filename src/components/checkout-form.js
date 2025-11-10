@@ -21,6 +21,7 @@ export default function CheckoutForm() {
     event.preventDefault()
     try {
       const cart = await validateCart([cart, ...state])
+      console.log(cart)
       const amount = sumTotal(cart)
     
       const { redirect } = await response.json()
