@@ -23,7 +23,8 @@ export default function CheckoutForm() {
 async function handleSubmit(e) {
   e.preventDefault()
   try {
-    const res = await fetch("/api/create", {
+    console.debug("posting to ./api/create", { cart, state })
+    const res = await fetch("./api/create", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ cart, ...state }),
