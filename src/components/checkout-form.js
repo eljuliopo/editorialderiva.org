@@ -20,9 +20,10 @@ export default function CheckoutForm() {
     try {
       let response = await fetch("./api/create", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cart, ...state }),
+        headers: { "Content-Type": "application/json" },,
+        body: JSON.stringify({ cart }),
       })
+      console.log(response)
       let { redirect } = await response.json()
       if (redirect) {
         window.location.assign(redirect)
