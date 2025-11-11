@@ -16,7 +16,7 @@ export default function CheckoutForm() {
   }
 
   
-async function handleSubmit(e) {
+const handleSubmit = async(e) => {
   e.preventDefault()
     try {
       let response = await fetch("./api/create", {
@@ -32,8 +32,7 @@ async function handleSubmit(e) {
     } catch (error) {
       console.error(error)
     }
-
-  
+  }
 
   return (
     <Box
@@ -54,5 +53,5 @@ async function handleSubmit(e) {
       <Button onClick={handleSubmit}>Proceder con el pago</Button>
     </Box>
   )
-}
+
 }
